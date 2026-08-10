@@ -1,0 +1,1756 @@
+/* ==========================================================================
+   Global Variables & Reset
+   ========================================================================== */
+:root {
+    --primary-color: #0b2545;       /* أزرق كحلي عميق للفخامة */
+    --secondary-color: #134074;     /* أزرق متوسط */
+    --accent-color: #d4af37;        /* ذهبي راقي للأزرار والتفاصيل */
+    --accent-hover: #b89628;
+    --text-color: #1d2d44;          /* رمادي داكن للقراءة */
+    --text-light: #6c757d;
+    --bg-light: #f8f9fa;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+    --font-main: 'Cairo', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-color);
+    background-color: var(--white);
+    line-height: 1.7;
+    direction: rtl;
+    text-align: right;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   Typography & Buttons
+   ========================================================================== */
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: var(--text-light);
+    font-size: 1.05rem;
+}
+
+.section-title .line {
+    width: 70px;
+    height: 4px;
+    background: var(--accent-color);
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn-secondary:hover {
+    background-color: #d4af37;
+    color: #070d13;
+}
+
+/* ==========================================================================
+   Header / Navbar
+   ========================================================================== */
+/* 1. الهيدر والحاوي الرئيسي */
+.site-header {
+    background-color: #070d13; /* خلفية داكنة فخمة تشبه الصورة */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 6px 0; /* مساحة متناسقة لارتفاع الهيدر */
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between; /* توزيع اللوجو على اليمين والقائمة على اليسار */
+    align-items: center;
+}
+
+/* 2. اللوجو الدائري Bar/Circle Fit */
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    padding: 2px;
+}
+
+/* ==========================================================================
+   Logo Sharpness & High Contrast Fix
+   ========================================================================== */
+
+.logo img {
+    height: 85px;                 /* حجم متوازن للوضوح بدون تضخيم الهيدر */
+    width: 85px;
+    object-fit: contain;
+    border-radius: 50%;
+    
+    /* 1. إجبار المتصفح على استخدام خوارزمية رندر عالية الخصر للخطوط */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    
+    /* 2. زيادة التباين والحدة لبروز الحروف العربية والإنجليزي الداكنة */
+    filter: contrast(115%) brightness(105%);
+    
+    /* 3. إعطاء خلفية بيضاء ناعمة جداً خلف اللوجو لزيادة تباين النص مع الخلفية الداكنة */
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 2px;                 /* إطار أبيض خفيف جداً يبرز الحواف */
+    
+    /* 4. إطار ذهبي رائع لتنسيق الهوية */
+    border: 2px solid #d4af37;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/*.logo-text {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+.logo-text span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 400;
+}*/
+.logo img:hover {
+    transform: scale(1.04); /* تكبير ناعم جداً عند وضع المؤشر */
+}
+/* ==========================================================================
+   تجاوب اللوجو على الموبايل والتابلت
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .logo img {
+        height: 75px;            /* حجم متناسق جداً للموبايل يظل فيه الكلام واضحاً */
+        width: 75px;
+    }
+}
+
+@media (max-width: 400px) {
+    .logo img {
+        height: 65px;            /* للشاشات الصغرى جداً */
+        width: 65px;
+    }
+}
+
+/* 3. تنسيق روابط القائمة لتكون باللون الأبيض والذهبي للمفعل */
+.nav-menu ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu a {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover, 
+.nav-menu a.active {
+    color: #d4af37; /* اللون الذهبي عند التحديد مثل "عن الشركة" في الصورة */
+}
+
+/*.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+    /* ==========================================================================
+   Hide Menu Toggle on Desktop & Show ONLY on Mobile
+   ========================================================================== */
+
+/* 1. إخفاء الثلاث شُرط تماماً في الشاشات الكبيرة افتراضياً */
+.menu-toggle {
+    display: none !important; /* إخفاء الأيقونة في الكمبيوتر واللاب توب */
+    background: transparent;
+    border: none;
+    color: #d4af37;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* 2. إظهار الثلاث شُرط فقط على الهواتف والأجهزة الصغرى (768px وأقل) */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block !important; /* إظهار الزر في شاشات الموبايل والتابلت */
+    }
+
+    /* إخفاء شريط القائمة الرئيسي وإظهاره عند الضغط على الزر فقط */
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #0f1722;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        border-bottom: 2px solid #d4af37;
+    }
+
+    .nav-menu.active {
+        display: block !important;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+   
+/* ==========================================================================
+   Logo Enhancements - Make Logo Bigger & Clearer
+   ========================================================================== */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;               /* مسافة مناسبة بين الصورة والنص */
+    text-decoration: none;
+}
+
+/* الشعار الرسومي */
+.logo img {
+    height: 65px;               /* حجم مناسب جداً للهيدر */
+    width: 65px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1.5px solid #d4af37;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.logo:hover img {
+    transform: scale(1.05);  /* تكبير تكبير تكبير خفيف جداً عند الوقوف عليه */
+}
+
+/* النص البارز بجانب الشعار */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.2;
+}
+
+.logo-text .company-name {
+    font-size: 1.5rem;          /* اسم الشركة الرئيسي خط عريض وواضح جداً */
+    font-weight: 800;
+    color: #ffffff;             /* أبيض ناصع بارز من الخلفية الكحلية */
+    letter-spacing: 0.5px;
+}
+
+.logo-text .company-sub {
+    font-size: 0.85rem;         /* النص الفرعي */
+    font-weight: 600;
+    color: #d4af37;             /* باللون الذهبي المشرق */
+    margin-top: 3px;
+}
+
+.logo-text span {
+    display: block;
+    font-size: 0.85rem;      /* النص الفرعي أسفل الشعار */
+    color: #d4af37;          /* باللون الذهبي البارز */
+    font-weight: 600;
+    margin-top: 2px;
+}
+/* ==========================================================================
+   تجاوب اللوجو والنص على الشاشات الصغيرة
+   ========================================================================== */
+
+@media (max-width: 576px) {
+    .logo img {
+        height: 50px;
+        width: 50px;
+    }
+
+    .logo-text .company-name {
+        font-size: 1.2rem;
+    }
+
+    .logo-text .company-sub {
+        font-size: 0.75rem;
+    }
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+/*.hero-section {
+    position: relative;
+    background: url('hero-bg.jpg') center/cover no-repeat;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 150px 0 100px;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(11, 37, 69, 0.92), rgba(19, 64, 116, 0.85));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.badge {
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--accent-color);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 50px;
+}
+
+.hero-content h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+    line-height: 1.3;
+}
+
+.hero-content p {
+    font-size: 1.15rem;
+    margin-bottom: 35px;
+    opacity: 0.9;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}*/
+.hero-section {
+    position: relative;
+    /* خلفية صورة مباني إدارية حديثة عالية الجودة مع تدرج داكن */
+    background: url('صوره الرئيسيه.png') center/cover no-repeat fixed;
+    color: var(--white);
+    padding: 160px 0 120px;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* طبقة زرقاء كحلية داكنة تحافظ على وضوح النصوص */
+    background: linear-gradient(135deg, rgba(11, 37, 69, 0.92), rgba(19, 64, 116, 0.88));
+}
+
+/* ==========================================================================
+   Hero Section - High Contrast & High Visibility Fix
+   ========================================================================== */
+
+/* 1. نص الشارة العلوية (Badge) */
+.hero-content .badge {
+    background: rgba(212, 175, 55, 0.25);
+    color: #ffd700;                 /* ذهبي مشرق بارز */
+    border: 1px solid #ffd700;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 50px;
+}
+
+/* 2. العنوان الرئيسي (Heading) */
+.hero-content h1 {
+    color: #ffffff !important;       /* أبيض ناصع 100% */
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+    line-height: 1.3;
+    /* إلقاء ظلال ناعمة خلف النص لإبرازه من أي تفاصيل في الصورة */
+    text-shadow: 0 4px 50px rgba(0, 0, 0, 0.7);
+}
+
+/* 3. النص الوصفي (Paragraph) */
+.hero-content p {
+    color: #f0f4f8 !important;       /* أبيض مائل للرمادي الفاتح جداً */
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 35px;
+    line-height: 1.8;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* 4. إضاءة طبقة التظليل للخلفية (Overlay Adjustment) */
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* تدرج معتم يحافظ على وضوح الخط الأبيض */
+    background: linear-gradient(135deg, rgba(10, 17, 24, 0.85) 0%, rgba(18, 30, 43, 0.80) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; /* التأكد من أن النصوص فوق الطبقة المظلمة */
+}
+
+/* 5. تحسين الأزرار (Buttons) */
+.hero-buttons .btn-primary {
+    background-color: #d4af37;
+    color: #0a1118;
+    font-weight: 800;
+    box-shadow: 0 4px 50px rgba(212, 175, 55, 0.4);
+}
+
+.hero-buttons .btn-secondary {
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.hero-buttons .btn-secondary:hover {
+    background-color: #ffffff;
+    color: #0a1118;
+}
+/* ==========================================================================
+   About Section
+   ========================================================================== */
+.about-section {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.about-text h3 {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+}
+
+.about-text p {
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.vision-mission-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 50px;
+}
+
+.vm-card {
+    background: var(--bg-light);
+    padding: 25px;
+    border-radius: 8px;
+    border-right: 4px solid var(--accent-color);
+}
+
+.vm-card i {
+    font-size: 2rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.vm-card h4 {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   Services Section
+   ========================================================================== */
+.services-section {
+    padding: 100px 0;
+    background-color: var(--bg-light);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--white);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+}
+
+.card-image {
+    position: relative;
+    height: 200px;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.icon-wrapper {
+    position: absolute;
+    bottom: -50px;
+    right: 50px;
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.card-content {
+    padding: 30px 50px 50px;
+}
+
+.card-content h3 {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 50px;
+}
+
+.btn-link {
+    color: var(--secondary-color);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-link:hover {
+    color: var(--accent-color);
+}
+
+/* ==========================================================================
+   Contact Section
+   ========================================================================== */
+.contact-section {
+    padding: 80px 0;
+}
+
+/* الحاوي الرئيسي */
+.contact-wrapper {
+    display: flex;
+    flex-direction: column; /* العرض الافتراضي للموبايل: بطاقة فوق بطاقة */
+    gap: 25px;
+    width: 100%;
+}
+
+/* تنسيق بطاقة الاتصال وبطاقة النموذج */
+.contact-info, 
+.contact-form {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    border-radius: 16px;
+    padding: 25px 20px;
+}
+/* الشعار الدائري داخل الكارت */
+.contact-logo img {
+    max-height: 90px;
+    width: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #d4af37;
+}
+
+/* ضبط النصوص ومنع تقطع الكلمات رأسياً */
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.info-item h4 {
+    color: #d4af37;
+    font-size: 1rem;
+    margin-bottom: 3px;
+}
+
+.info-item p {
+    color: #f0f4f8;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    word-break: normal;
+    white-space: normal;
+}
+
+
+
+/* مدخلات النموذج */
+.contact-form .form-group input,
+.contact-form .form-group textarea {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px 15px;
+    border-radius: 8px;
+    background-color: #0a1118;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+/* للشاشات العريضة (الكمبيوتر واللاب توب) فقط يظهران بجانب بعضهما */
+@media (min-width: 992px) {
+    .contact-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr; /* الكارت على اليمين والنموذج على اليسار */
+        gap: 30px;
+        align-items: start;
+    }
+}
+
+
+
+/* ==========================================================================
+   Footer & Floating Action
+   ========================================================================== */
+/* ==========================================================================
+   Responsive Footer Fix (الفوتر المتجاوب)
+   ========================================================================== */
+
+.site-footer {
+    background-color: #070d13; /* خلفية كحلية داكنة فاخرة */
+    color: #94a3b8;
+    padding: 50px 0 20px;
+    border-top: 1px solid rgba(212, 175, 55, 0.25); /* خط ذهبي ناعم في الأعلى */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* تنسيق الشعار والعنوان */
+.footer-logo-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap; /* يمنع التداخل في الشاشات الصغرى */
+}
+
+.footer-logo-img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid #d4af37;
+}
+
+.footer-about {
+    max-width: 750px;
+    margin-bottom: 30px;
+}
+
+.footer-about h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.footer-about p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+/* حقوق الملكية في الأسفل */
+.footer-bottom {
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 20px;
+    margin-top: 10px;
+}
+
+.footer-bottom p {
+    color: #64748b;
+    font-size: 0.85rem;
+    margin: 0;
+    line-height: 1.5;
+}
+/* ==========================================================================
+   Media Queries للهواتف والشاشات الصغيرة
+   ========================================================================== */
+
+@media (max-width: 576px) {
+    .site-footer {
+        padding: 35px 0 15px;
+    }
+
+    .footer-logo-title {
+        flex-direction: column; /* جعل اللوجو فوق العنوان في الشاشات الصغرى جداً */
+        gap: 10px;
+    }
+
+    .footer-about h3 {
+        font-size: 1.1rem; /* ضبط حجم الخط للموبايل */
+    }
+
+    .footer-about p {
+        font-size: 0.88rem;
+    }
+
+    .footer-bottom p {
+        font-size: 0.8rem;
+    }
+}
+
+.floating-buttons {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 999;
+}
+
+.float-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 1.4rem;
+    box-shadow: 0 4px 50px rgba(0, 0, 0, 0.2);
+}
+
+.float-btn.whatsapp { background-color: #25d366; }
+.float-btn.phone { background-color: var(--secondary-color); }
+
+/* Responsive Mobile Styles */
+/*@media (max-width: 768px) {
+   /* .menu-toggle { display: block; }
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; width: 100%;
+        background: var(--white);
+        box-shadow: var(--shadow);
+        padding: 50px;
+    }
+    .nav-menu.active { display: block; }
+    .nav-menu ul { flex-direction: column; gap: 50px; }
+    .hero-content h1 { font-size: 2rem; }
+    .contact-wrapper { grid-template-columns: 1fr; }
+    .footer-container { grid-template-columns: 1fr; }
+}
+    /* ==========================================================================
+   Mobile Menu Toggle Icon (الثلاث شُرط)
+   ========================================================================== */
+
+/* زر القائمة للشاشات الصغيرة */
+.menu-toggle, 
+.menu-toggle i, 
+.hamburger-menu i {
+    color: #d4af37 !important;       /* لون ذهبي فاخر (أو استخدم #ffffff للون الأبيض) */
+    font-size: 1.8rem !important;     /* تكبير حجم الأيقونة لتبدو واضحة للعين */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* تأثير عند اللمس/الوقوف عليها */
+.menu-toggle:hover i,
+.menu-toggle:focus i {
+    color: #ffffff !important;       /* تتغير للون الأبيض الناصع عند الضغط عليها */
+    transform: scale(1.1);
+}
+
+ /* ==========================================================================
+   Dark Luxury & Corporate Theme (No White / No Glass)
+   ========================================================================== */
+
+:root {
+    --primary-dark: #0a1118;       /* أسود كحلي عميق جداً للخلفية الرئيسية */
+    --secondary-dark: #121e2b;     /* كحلي داكن للبطاقات والأقسام الفرعية */
+    --card-bg: #182635;            /* لون الكروت والبطاقات الداكنة */
+    --accent-gold: #d4af37;        /* ذهبي ملكي للأزرار والتفاصيل */
+    --accent-hover: #f3c63f;
+    --text-primary: #f0f4f8;       /* نص أبيض ناعم مريح للعين */
+    --text-muted: #94a3b8;         /* نص رمادي رمادي مائل للأزرق */
+    --border-color: rgba(212, 175, 55, 0.2); /* حدود ذهبية خفيفة */
+    --shadow-dark: 0 50px 35px rgba(0, 0, 0, 0.4);
+    --font-main: 'Cairo', sans-serif;
+}
+
+/* 1. خلفية الموقع الأساسية (داكنة ومجسمة) */
+body {
+    font-family: var(--font-main);
+    color: var(--text-primary);
+    background-color: var(--primary-dark);
+    /* تدرج داكن فخم يعطي عمقاً بصرياً ممتازاً */
+    background-image: radial-gradient(circle at 50% 0%, #162436 0%, #0a1118 75%);
+    background-attachment: fixed;
+    line-height: 1.7;
+    direction: rtl;
+    text-align: right;
+}
+
+/* 2. شريط التنقل العلوي (Header) */
+.site-header {
+    background-color: var(--secondary-dark);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-text {
+    color: var(--text-primary);
+}
+
+.logo-text span {
+    color: var(--accent-gold);
+}
+
+.nav-menu a {
+    color: var(--text-muted);
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: var(--accent-gold);
+}
+
+/* 3. قسم "عن الشركة" (About Section) */
+.about-section {
+    padding: 90px 0;
+    background-color: var(--secondary-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.about-text h3 {
+    color: var(--accent-gold);
+}
+
+.about-text p {
+    color: var(--text-muted);
+}
+
+.vm-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.vm-card h4 {
+    color: var(--text-primary);
+}
+
+.vm-card p {
+    color: var(--text-muted);
+}
+
+/* 4. قسم "خدماتنا" والبطاقات (Services Section & Cards) */
+.services-section {
+    padding: 90px 0;
+    background-color: var(--primary-dark);
+}
+
+/* بطاقة خدمة داكنة وقوية بديلة عن الأبيض والزجاج */
+.service-card {
+    background-color: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-dark);
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-gold);
+    box-shadow: 0 50px 50px rgba(212, 175, 55, 0.15);
+}
+
+.card-content {
+    padding: 30px 50px 50px;
+    background-color: var(--card-bg);
+}
+
+.card-content h3 {
+    color: var(--text-primary);
+}
+
+.card-content p {
+    color: var(--text-muted);
+}
+
+.btn-link {
+    color: var(--accent-gold);
+}
+
+/* 5. قسم "تواصل معنا" ونموذج الاتصال (Contact Section) */
+.contact-section {
+    padding: 90px 0;
+    background-color: var(--secondary-dark);
+}
+
+.contact-info {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+.contact-form {
+    background-color: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contact-form h3 {
+    color: var(--text-primary);
+}
+
+.form-group input, .form-group textarea {
+    background-color: var(--primary-dark);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--accent-gold);
+}
+
+.form-group input::placeholder, .form-group textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* 6. الأزرار والعناوين */
+.section-title h2 {
+    color: var(--text-primary);
+}
+
+.section-title p {
+    color: var(--text-muted);
+}
+
+.btn-primary {
+    background-color: var(--accent-gold);
+    color: var(--primary-dark);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+/* 7. الفوتر (Footer) */
+/*.site-footer {
+    background-color: var(--primary-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+ /* ==========================================================================
+   Contact Info Card - Premium & Professional Background
+   ========================================================================== */
+
+.contact-info {
+    position: relative;
+    /* تدرج قطري داكن يمزج بين الكحلي العميق والأزرق المؤسسي */
+    background: radial-gradient(circle at top right, #1a2938 0%, #0f1722 100%);
+    border: 1px solid rgba(212, 175, 55, 0.25); /* إطار ذهبي راقي وخفيف */
+    border-radius: 16px;
+    padding: 50px 30px;
+    box-shadow: 0 50px 35px rgba(0, 0, 0, 0.4), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.08); /* إضاءة داخلية ناعمة من الأعلى */
+    overflow: hidden;
+}
+
+/* إضافة لمسة إضاءة خلفية دائرية خفيفة جداً في الزاوية */
+.contact-info::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* تحسين عنوان معلومات الاتصال */
+.contact-info h3 {
+    color: #ffffff;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent-gold);
+    display: inline-block;
+}
+
+/* تنسيق فقرات العناصر والرموز */
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.info-item i {
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    background: rgba(212, 175, 55, 0.1); /* خلفية دائرية خلف الأيقونة */
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    flex-shrink: 0;
+}
+
+.info-item h4 {
+    color: var(--accent-gold);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.info-item p {
+    color: #e2e8f0; /* أبيض ناعم وواضح جداً للعنوان والهاتف */
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+ /* ==========================================================================
+   Contact Logo Styling
+   ========================================================================== */
+
+.contact-logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.contact-logo img {
+    max-height: 300px;             /* ارتفاع مناسب جداً للوجو داخل الكارت */
+    width: 300px;
+    object-fit: cover;
+    background-color: transparent;    /* خلفية بيضاء لبروز اللوجو بشكل واضح */
+    padding: 0;            /* إطار داخلي يبرز الشعار */
+    border-radius: 50%;          /* حواف انسيابية */
+    border: 2px solid var(--accent-gold); /* إطار ذهبي خفيف */
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);   /* ظل مجسم */
+    
+}
+/* ==========================================================================
+   Contact Logo 3D Spin Animation
+   ========================================================================== */
+
+/* الحاوي الرئيسي للوجو كارت الاتصال */
+.contact-logo {
+    perspective: 1000px; /* يعطي عمق ثلاثي الأبعاد للحركة */
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+/* صورة اللوجو وتطبيق حركة الدوران */
+.contact-logo img {
+    height: 200px;
+    width: 200px;
+    object-fit: contain;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 2px;
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.35);
+    
+    /* حركة الدوران المستمرة حول نفسه */
+    animation: rotateAroundSelf 8s infinite linear;
+}
+
+/* في حالة لم تكن دالة الانيميشن معرفة سابقاً */
+@keyframes rotateAroundSelf {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+/* ==========================================================================
+   1. General Variables & Reset
+   ========================================================================== */
+:root {
+    --bg-dark: #070d13;
+    --bg-card: #0f1722;
+    --bg-input: #0a1118;
+    --primary-gold: #d4af37;
+    --text-light: #ffffff;
+    --text-muted: #cbd5e1;
+    --text-sub: #94a3b8;
+    --border-gold: rgba(212, 175, 55, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    direction: rtl;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   2. Header & Logo Styling
+   ========================================================================== */
+.site-header {
+    background-color: var(--bg-dark);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-gold);
+    padding: 10px 0;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 70px;
+    width: 70px;
+    object-fit: contain;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 2px;
+    border: 1.5px solid var(--primary-gold);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    filter: contrast(110%);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-text .company-name {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-light);
+    line-height: 1.2;
+}
+
+.logo-text .company-sub {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary-gold);
+    margin-top: 2px;
+}
+
+.btn-outline {
+    border: 1px solid var(--primary-gold);
+    color: var(--primary-gold);
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-outline:hover {
+    background: var(--primary-gold);
+    color: var(--bg-dark);
+}
+
+/* ==========================================================================
+   3. Titles & Page Hero
+   ========================================================================== */
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 1.8rem;
+    color: var(--text-light);
+    font-weight: 800;
+}
+
+.section-title p {
+    color: var(--text-sub);
+    font-size: 0.95rem;
+    margin-top: 5px;
+}
+
+.section-title .line {
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-gold);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.page-hero {
+    padding: 70px 20px;
+    text-align: center;
+    background: linear-gradient(rgba(7, 13, 19, 0.85), rgba(7, 13, 19, 0.95)), 
+                url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200') center/cover no-repeat;
+    border-bottom: 1px solid var(--border-gold);
+}
+
+.page-hero h1 {
+    font-size: 2.2rem;
+    color: var(--text-light);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.page-hero p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   4. Services Grid Section
+   ========================================================================== */
+.services-detail-section {
+    padding: 60px 0;
+    background-color: var(--bg-input);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.service-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary-gold);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--primary-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--primary-gold);
+    font-size: 1.5rem;
+}
+
+.service-card h3 {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--text-sub);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   5. Equipment & Materials Section
+   ========================================================================== */
+.equipment-section {
+    padding: 60px 0;
+    background-color: var(--bg-dark);
+}
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.equipment-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 25px 18px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.equipment-card:hover {
+    border-color: var(--primary-gold);
+    background: #141f2e;
+}
+
+.equipment-card i {
+    font-size: 2rem;
+    color: var(--primary-gold);
+    margin-bottom: 15px;
+}
+
+.equipment-card h4 {
+    color: var(--text-light);
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+}
+
+.equipment-card p {
+    color: var(--text-sub);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   6. Gallery Section
+   ========================================================================== */
+.gallery-section {
+    padding: 60px 0;
+    background-color: var(--bg-input);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 220px;
+    border: 1px solid var(--border-gold);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(7, 13, 19, 0.95), transparent);
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    opacity: 0.9;
+}
+
+.gallery-overlay span {
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: 1rem;
+    border-right: 3px solid var(--primary-gold);
+    padding-right: 10px;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   7. Call to Action (CTA) Section
+   ========================================================================== */
+.cta-section {
+    background: radial-gradient(circle at center, #1a2938 0%, #070d13 100%);
+    padding: 50px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cta-section h2 {
+    color: var(--text-light);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.cta-section p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+/* تنسيق اللوجو الدائري المخصص لقسم CTA */
+.cta-logo {
+    margin-bottom: 20px;
+}
+
+.cta-logo img {
+    height: 300px;
+    width: 300px;
+    object-fit: contain;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 5px;
+    border: 5px solid #d4af37;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+.cta-section h2 {
+    color: #ffffff;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.cta-section p {
+    color: #cbd5e1;
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+/* للموبايل والشاشات الصغيرة */
+@media (max-width: 576px) {
+    .cta-logo img {
+        height: 70px;
+        width: 70px;
+    }
+    
+    .cta-section h2 {
+        font-size: 1.3rem;
+    }
+}
+
+.btn-whatsapp-large {
+    background-color: #25d366;
+    color: #ffffff;
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-whatsapp-large:hover {
+    background-color: #1eb857;
+    transform: scale(1.04);
+}
+/* ==========================================================================
+   CTA Section - Side Logo & 3D Spin Animation
+   ========================================================================== */
+
+.cta-section {
+    background: radial-gradient(circle at center, #1a2938 0%, #070d13 100%);
+    padding: 60px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* التنسيق الجانبي للوجو مع الكلام */
+.cta-header-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 30px;
+    text-align: right; /* محاذاة النص لليمين ليتناسب مع اتجاه اللوجو */
+}
+
+/* تنسيق اللوجو الدائري */
+.cta-logo {
+    perspective: 1000px; /* ليعطي عمق ثلاثي الأبعاد للحركة */
+    flex-shrink: 0;
+}
+
+.cta-logo img {
+    height: 200px;
+    width: 200px;
+    object-fit: contain;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 2px;
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.35);
+    
+    /* تطبيق انيميشن الدوران حول النفس */
+    animation: rotateAroundSelf 8s infinite linear;
+}
+
+/* 🌀 حركة الدوران المستمر حول محور Y (3D Spin) */
+@keyframes rotateAroundSelf {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+.cta-text-content h2 {
+    color: #ffffff;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.cta-text-content p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* ==========================================================================
+   Responsive Adjustments (التجاوب للموبايل)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .cta-header-wrapper {
+        flex-direction: column; /* تحويل للوضع العمودي في الموبايل لكي لا ينكمش النص */
+        text-align: center;
+        gap: 15px;
+    }
+
+    .cta-logo img {
+        height: 300px;
+        width: 300px;
+    }
+
+    .cta-text-content h2 {
+        font-size: 1.25rem;
+    }
+}
+
+
+
+/* ==========================================================================
+   8. Responsive Footer
+   ========================================================================== */
+.site-footer {
+    background-color: var(--bg-dark);
+    color: var(--text-sub);
+    padding: 25px 0;
+    border-top: 1px solid var(--border-gold);
+    text-align: center;
+}
+
+.site-footer p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin: 0;
+}
+
+/* ==========================================================================
+   9. Media Queries (Fully Responsive)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .page-hero h1 {
+        font-size: 1.75rem;
+    }
+
+    .page-hero p {
+        font-size: 0.95rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .logo img {
+        height: 60px;
+        width: 60px;
+    }
+
+    .logo-text .company-name {
+        font-size: 1.1rem;
+    }
+
+    .logo-text .company-sub {
+        font-size: 0.7rem;
+    }
+
+    .btn-outline {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .page-hero {
+        padding: 45px 15px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 200px;
+    }
+
+    .btn-whatsapp-large {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.95rem;
+    }
+}
+
+/* خلفية هيرو صفحة الكاميرات */
+.cctv-hero {
+    background: linear-gradient(rgba(7, 13, 19, 0.88), rgba(7, 13, 19, 0.95)), 
+                url('https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=1200') center/cover no-repeat !important;
+}
+
+ 
+
+ 
